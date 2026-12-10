@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tender Care keyword approval</title>
+<meta name="claude:search" content="A keyword approval checklist for a childcare website's SEO plan. The reviewer reads the main and supporting search keywords chosen for each page, taps OK or Change on each page, can remove single keywords, and can approve everything at once. Blue header with a sign-off card, yellow highlighted main keywords and rows of keyword chips, like a permission slip sent home from daycare.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: warm, calm and plain; a busy center director should finish in under a minute.
+IDEA: the sign-off slip a daycare sends home: check each line, sign your name, done.
+PICTURE: the slip itself at the top: counts, progress and one big Approve all button.
+COLOUR and TYPE: crayon blue field, highlighter yellow for main keywords, tomato for changes; Fredoka over Nunito.
+LAYOUT: blue band with title and slip, then three groups of page rows, then notes and sending.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121419);--ink:light-dark(#1b2230,#eceef3);--mut:light-dark(#596275,#a3abb9);
+--line:light-dark(#dfe3ea,#2b303b);--card:light-dark(#ffffff,#1a1d24);--soft:light-dark(#f3f5f9,#171a20);
+--band:light-dark(#2c56c9,#21409a);--blue:#2c56c9;--bink:light-dark(#2347b0,#9db8ff);--okbg:light-dark(#eaf0ff,#1a2544);
+--hl:light-dark(#ffe066,#5a4a0d);--hlink:light-dark(#1b2230,#fff4c7);
+--chg:light-dark(#c63d2a,#ff8c78);--chgfill:light-dark(#c63d2a,#b8402d);--chgbg:light-dark(#fff1ed,#36211c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.big,#all{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600}
+a{color:var(--bink)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #ffbf3c;outline-offset:2px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+html{scroll-padding-top:72px}
+
+.top{background:var(--band);color:#fff;padding-bottom:clamp(32px,4vw,52px)}
+.by{margin:0 0 10px;font-size:14px;opacity:.88}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.06;margin:0;max-width:20ch;text-wrap:balance}
+.lede{max-width:62ch;margin:14px 0 0;font-size:17px;opacity:.95}
+.lede mark{background:#ffe066;color:#1b2230;padding:0 .3em;border-radius:5px;font-weight:800}
+.slip{margin-top:26px;background:var(--card);color:var(--ink);border-radius:20px;padding:22px clamp(18px,3vw,30px);display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,300px);gap:22px 34px;align-items:center;box-shadow:0 18px 44px rgba(8,20,70,.28)}
+.nums{display:flex;gap:26px}
+.big{font-size:clamp(34px,4vw,44px);line-height:1;display:block}
+.nums small{font-size:14px;color:var(--mut)}
+.prog p{margin:0 0 8px;font-weight:800}
+.bar{height:14px;border-radius:99px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .35s ease}
+.prog small{display:block;margin-top:8px;color:var(--mut);font-size:14px}
+#all{width:100%;min-height:58px;border:0;border-radius:99px;background:var(--blue);color:#fff;font-size:20px;padding:0 20px}
+#all:disabled{background:var(--okbg);color:var(--bink);cursor:default}
+.sign{display:block;margin-top:12px;font-size:13.5px;color:var(--mut)}
+.sign input{display:block;width:100%;border:0;border-bottom:2px dashed var(--line);background:transparent;font-size:18px;font-family:Fredoka,Nunito,sans-serif;padding:4px 2px;color:var(--ink)}
+.sync{grid-column:1/-1;margin:0;padding-top:14px;border-top:1px dashed var(--line);font-size:14.5px;color:var(--mut)}
+.sync.ok{color:var(--bink);font-weight:700}.sync.warn{color:var(--chg);font-weight:700}
+
+.how{background:var(--soft);padding-top:22px;padding-bottom:22px}
+.how .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px}
+.how p{margin:0;font-size:15.5px}
+.how details{grid-column:1/-1;font-size:15.5px;border-top:1px solid var(--line);padding-top:12px}
+.how summary{cursor:pointer;font-weight:800;color:var(--bink)}
+.how details p{margin-top:8px;max-width:75ch}
+
+.jump{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.jump .wrap{display:flex;gap:8px;padding:10px 0;overflow-x:auto;scrollbar-width:thin}
+.jump a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:700;font-size:14.5px}
+.jump a span{color:var(--mut);font-weight:400;margin-left:4px}
+@media(min-width:900px){.jump{position:sticky;top:0}}
+
+.grp{padding-top:clamp(26px,3.4vw,44px);padding-bottom:6px}
+.gh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.gh h2{font-size:clamp(24px,3vw,30px);margin:0}
+.gh .n{color:var(--mut)}
+.gall{margin-left:auto;min-height:44px;border:2px solid var(--blue);color:var(--bink);background:transparent;border-radius:99px;padding:0 18px;font-weight:800}
+.gall:disabled{border-color:var(--line);color:var(--mut);cursor:default}
+.gi{margin:6px 0 4px;color:var(--mut);max-width:72ch}
+
+.row{display:grid;grid-template-columns:210px minmax(0,1fr) auto;gap:10px 22px;align-items:start;padding:16px 18px;margin-top:10px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.row.is-ok{background:var(--okbg);border-color:transparent}
+.row.is-chg{background:var(--chgbg);border-color:var(--chg)}
+.pg h3{font-size:18px;margin:0;line-height:1.25}
+.pg a{font-size:13px;overflow-wrap:anywhere}
+.town{display:block;margin-top:4px;font-size:14px;color:var(--mut)}.town b{color:var(--ink)}
+.kws{display:flex;flex-wrap:wrap;gap:7px}
+.kw{min-height:40px;padding:6px 13px;border-radius:99px;border:1px solid var(--line);background:var(--soft);font-size:15px;text-align:left}
+.kw.main{background:var(--hl);color:var(--hlink);border-color:transparent;font-weight:800}
+.kw .tag{font-size:12px;font-weight:700;opacity:.7;margin-right:6px}
+.kw.off{background:transparent;border-style:dashed;color:var(--mut)}
+.kw.off .t{text-decoration:line-through}
+.act{display:flex;gap:8px}
+.b-ok,.b-chg{min-height:44px;padding:0 18px;border-radius:99px;border:2px solid currentColor;background:transparent;font-weight:800;font-size:15px;white-space:nowrap}
+.b-ok{color:var(--bink)}.b-chg{color:var(--chg)}
+.b-ok[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.b-chg[aria-pressed=true]{background:var(--chgfill);border-color:var(--chgfill);color:#fff}
+.note{grid-column:1/-1}
+.note label{display:block;font-weight:800;font-size:14.5px;margin-bottom:4px}
+textarea{display:block;width:100%;font-size:16px;line-height:1.45;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);resize:vertical}
+
+.end{margin-top:clamp(30px,4vw,56px);background:var(--soft)}
+.end h2{font-size:clamp(24px,3vw,30px);margin:0 0 6px}
+.end .wrap>p{margin:0 0 10px;color:var(--mut)}
+.sum{margin:18px 0 0;font-size:18px;font-weight:800}
+.send{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.send button{min-height:48px;border-radius:99px;padding:0 22px;font-weight:800;border:2px solid var(--blue)}
+#copy{background:var(--blue);color:#fff}#dl{background:transparent;color:var(--bink)}
+#astext{margin-top:12px}#astext summary{cursor:pointer;color:var(--bink);font-weight:700}
+#astext textarea{margin-top:8px;min-height:180px;font-size:14px}
+footer{padding:22px max(5vw,16px) 34px;color:var(--mut);font-size:14px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:20;background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 8px 8px 18px;display:flex;gap:12px;align-items:center;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 32px)}
+.toast button{min-height:40px;border-radius:99px;border:0;background:var(--bg);color:var(--ink);padding:0 16px;font-weight:800}
+[hidden]{display:none!important}
+
+@media(max-width:860px){.slip{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.slip .go{grid-column:1/-1}}
+@media(max-width:720px){
+ .row{grid-template-columns:minmax(0,1fr);padding:14px}
+ .act button{flex:1}
+ .how .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){.slip{grid-template-columns:minmax(0,1fr)}.nums{gap:20px}.gall{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap">
+  <p class="by">Prepared by WebRahul for Tender Care Learning Centers · tendercarelc.org</p>
+  <h1>Please check the keywords for your website</h1>
+  <p class="lede">These are the Google searches we want each page to show up for. The <mark>yellow</mark> word is the main keyword for that page. If they look right, one click approves them all.</p>
+  <div class="slip" aria-label="Approval summary">
+   <div class="nums">
+    <div><span class="big">37</span><small>pages</small></div>
+    <div><span class="big">173</span><small>keywords</small></div>
+   </div>
+   <div class="prog">
+    <p id="progTxt">0 of 37 pages checked</p>
+    <div class="bar" role="progressbar" aria-label="Pages checked" aria-valuemin="0" aria-valuemax="37" aria-valuenow="0" id="bar"><i></i></div>
+    <small id="progSub">Nothing checked yet</small>
+   </div>
+   <div class="go">
+    <button type="button" id="all">Approve all 37 pages</button>
+    <label class="sign">Your name
+     <input id="who" type="text" autocomplete="name" placeholder="Sign here" maxlength="80">
+    </label>
+   </div>
+   <p class="sync" id="sync" role="status">Loading…</p>
+  </div>
+ </div>
+</header>
+
+<section class="band how" aria-label="How to check">
+ <div class="wrap">
+  <p><b>Look</b> at the keywords on each page. The yellow one matters most.</p>
+  <p><b>Tap OK</b> if it looks right. Tap <b>Change</b> to tell us what to fix. Tap any keyword to remove it.</p>
+  <p id="step3"><b>Done.</b> Your answers save by themselves.</p>
+  <details>
+   <summary>What is a keyword, and why does it matter?</summary>
+   <p>A keyword is what a parent types into Google, such as “daycare Bethel Park” or “infant care Pittsburgh”. Google matches each page of your site to the searches it fits best. We give every page one main keyword and a few close ones, then use them in the page title, heading and text. Right keywords bring nearby families who are looking for care. Wrong ones bring the wrong visitors, or none. You know your centers best, so please tell us if a town, a program or a word is not right.</p>
+  </details>
+ </div>
+</section>
+
+<nav class="jump" aria-label="Groups">
+ <div class="wrap">
+  <a href="#g-main">Home and programs<span>6</span></a>
+  <a href="#g-loc">Locations<span>21</span></a>
+  <a href="#g-more">About, families and jobs<span>10</span></a>
+  <a href="#notes">Notes and finish</a>
+ </div>
+</nav>
+
+<main id="main">
+ <section class="band grp" id="g-main"><div class="wrap">
+  <div class="gh"><h2>Home and programs</h2><span class="n">6 pages</span><button type="button" class="gall" data-g="main">Approve these 6</button></div>
+  <p class="gi">Your homepage, the programs page and the four age groups.</p>
+  <div class="rows" data-g="main"></div>
+ </div></section>
+ <section class="band grp" id="g-loc"><div class="wrap">
+  <div class="gh"><h2>Locations</h2><span class="n">21 pages</span><button type="button" class="gall" data-g="loc">Approve these 21</button></div>
+  <p class="gi">Each center page targets its own town, so nearby families find it. Please check the town for each center, and that the center offers infant, toddler and preschool care.</p>
+  <div class="rows" data-g="loc"></div>
+ </div></section>
+ <section class="band grp" id="g-more"><div class="wrap">
+  <div class="gh"><h2>About, families and jobs</h2><span class="n">10 pages</span><button type="button" class="gall" data-g="more">Approve these 10</button></div>
+  <p class="gi">Pages people usually reach by searching for Tender Care by name, plus careers and enrollment.</p>
+  <div class="rows" data-g="more"></div>
+ </div></section>
+
+ <section class="band end" id="notes"><div class="wrap">
+  <h2>Anything else?</h2>
+  <p>Words parents use that we missed, programs we should add, or anything that is not right.</p>
+  <textarea id="gnote" rows="3" maxlength="4000" placeholder="For example: we also want to show up for “pre-K” and “summer camp”."></textarea>
+  <p class="sum" id="sum">Nothing checked yet.</p>
+  <div class="send" id="send" hidden>
+   <button type="button" id="copy">Copy my answers</button>
+   <button type="button" id="dl" hidden>Download as a file</button>
+  </div>
+  <details id="astext" hidden><summary>Show my answers as text</summary><textarea readonly aria-label="My answers as text"></textarea></details>
+ </div></section>
+</main>
+
+<footer><div class="wrap">Keyword research by WebRahul for Tender Care Learning Centers, December 2026. Nothing on your website changes until you approve.</div></footer>
+<div class="toast" id="toast" role="status" hidden><span id="toastTxt"></span><button type="button" id="undo">Undo</button></div>
+
+<script type="application/json" id="data">{"pages":[{"id":"homepage","g":"main","name":"Homepage","url":"https://tendercarelc.org/","kw":["daycare pittsburgh","child care pittsburgh","pittsburgh childcare","tender care learning center","tendercare learning center","child care in pittsburgh"],"town":""},{"id":"programs","g":"main","name":"Programs","url":"https://tendercarelc.org/programs/","kw":["early childhood education programs pittsburgh","childcare programs pittsburgh","early learning programs pittsburgh","child development programs pittsburgh"],"town":""},{"id":"infants","g":"main","name":"Infants","url":"https://tendercarelc.org/programs/infants/","kw":["infant daycare pittsburgh","infant child care pittsburgh","baby daycare pittsburgh","infant care programs pittsburgh"],"town":""},{"id":"toddlers","g":"main","name":"Toddlers","url":"https://tendercarelc.org/programs/toddlers/","kw":["toddler daycare pittsburgh","toddler child care pittsburgh","toddler learning programs pittsburgh","toddler care programs pittsburgh"],"town":""},{"id":"preschoolers","g":"main","name":"Preschoolers","url":"https://tendercarelc.org/programs/preschoolers/","kw":["preschool programs pittsburgh","preschool pittsburgh","early learning preschool pittsburgh","tender care preschool","tendercare preschool"],"town":""},{"id":"school-age","g":"main","name":"School-Age","url":"https://tendercarelc.org/programs/school-age/","kw":["after school care pittsburgh","school age childcare pittsburgh","after school programs pittsburgh","after school daycare pittsburgh"],"town":""},{"id":"locations","g":"loc","name":"Locations","url":"https://tendercarelc.org/locations/","kw":["childcare centers western pennsylvania","daycare centers western pa","daycares in pa","tender care near me","tendercare near me"],"town":""},{"id":"bethel-park","g":"loc","name":"Bethel Park","url":"https://tendercarelc.org/locations/bethel-park/","kw":["daycare bethel park","child care bethel park pa","preschool bethel park pa","infant daycare bethel park pa","toddler daycare bethel park pa"],"town":"Bethel Park, PA"},{"id":"cranberry","g":"loc","name":"Cranberry","url":"https://tendercarelc.org/locations/cranberry/","kw":["daycare cranberry township pa","child care cranberry township pa","preschool cranberry township pa","infant daycare cranberry township pa","toddler daycare cranberry township pa","daycare mars pa"],"town":"Cranberry Township, PA"},{"id":"green-tree","g":"loc","name":"Green Tree","url":"https://tendercarelc.org/locations/green-tree/","kw":["daycare green tree pa","child care green tree pa","preschool green tree pa","infant daycare green tree pa","toddler daycare green tree pa"],"town":"Green Tree, PA"},{"id":"hampton","g":"loc","name":"Hampton","url":"https://tendercarelc.org/locations/hampton/","kw":["daycare allison park pa","child care allison park pa","preschool allison park pa","infant daycare allison park pa","toddler daycare allison park pa","daycare hampton township pa"],"town":"Allison Park, PA"},{"id":"hermitage","g":"loc","name":"Hermitage","url":"https://tendercarelc.org/locations/hermitage/","kw":["daycare hermitage","child care hermitage pa","preschool hermitage pa","infant daycare hermitage pa","toddler daycare hermitage pa"],"town":"Hermitage, PA"},{"id":"jefferson","g":"loc","name":"Jefferson","url":"https://tendercarelc.org/locations/jefferson/","kw":["daycare clairton pa","child care clairton pa","preschool clairton pa","infant daycare clairton pa","toddler daycare clairton pa","daycare jefferson hills pa"],"town":"Clairton, PA"},{"id":"lower-burrell","g":"loc","name":"Lower Burrell","url":"https://tendercarelc.org/locations/lower-burrell/","kw":["daycare lower burrell pa","child care lower burrell pa","preschool lower burrell pa","infant daycare lower burrell pa","toddler daycare lower burrell pa","daycare new kensington pa"],"town":"Lower Burrell, PA"},{"id":"mccandless","g":"loc","name":"McCandless","url":"https://tendercarelc.org/locations/mccandless/","kw":["daycare mccandless pa","child care mccandless pa","preschool mccandless pa","infant daycare mccandless pa","toddler daycare mccandless pa","tendercare mccandless"],"town":"McCandless, PA"},{"id":"meadowlands","g":"loc","name":"Meadowlands","url":"https://tendercarelc.org/locations/meadowlands/","kw":["washington pa daycare","child care washington pa","preschool washington pa","infant daycare washington pa","toddler daycare washington pa","daycare washington pa","daycares in washington pa"],"town":"Washington, PA"},{"id":"monroeville","g":"loc","name":"Monroeville","url":"https://tendercarelc.org/locations/monroeville/","kw":["monroeville daycare","child care monroeville pa","preschool monroeville pa","infant daycare monroeville pa","toddler daycare monroeville pa","daycares in monroeville pa","daycares in monroeville"],"town":"Monroeville, PA"},{"id":"moon-township","g":"loc","name":"Moon Township","url":"https://tendercarelc.org/locations/moon-township/","kw":["daycare moon township","child care moon township pa","preschool moon township pa","infant daycare moon township pa","toddler daycare moon township pa","moon daycare","daycare coraopolis pa"],"town":"Moon Township, PA"},{"id":"mt-lebanon","g":"loc","name":"Mt. Lebanon","url":"https://tendercarelc.org/locations/mt-lebanon/","kw":["daycare mt lebanon pa","child care mt lebanon pa","preschool mt lebanon pa","infant daycare mt lebanon pa","toddler daycare mt lebanon pa"],"town":"Mt Lebanon, PA"},{"id":"murrysville","g":"loc","name":"Murrysville","url":"https://tendercarelc.org/locations/murrysville/","kw":["daycare murrysville pa","child care murrysville pa","preschool murrysville pa","infant daycare murrysville pa","toddler daycare murrysville pa"],"town":"Murrysville, PA"},{"id":"new-castle","g":"loc","name":"New Castle","url":"https://tendercarelc.org/locations/new-castle/","kw":["daycares in new castle pa","child care new castle pa","preschool new castle pa","infant daycare new castle pa","toddler daycare new castle pa","daycare new castle pa"],"town":"New Castle, PA"},{"id":"pierpont","g":"loc","name":"Pierpont","url":"https://tendercarelc.org/locations/pierpont/","kw":["daycares in morgantown west virginia","child care morgantown wv","preschool morgantown wv","infant daycare morgantown wv","toddler daycare morgantown wv","daycare morgantown wv","daycares morgantown wv","morgantown daycare","morgantown childcare"],"town":"Morgantown, WV"},{"id":"robinson","g":"loc","name":"Robinson","url":"https://tendercarelc.org/locations/robinson/","kw":["daycare robinson township pa","child care robinson township pa","preschool robinson township pa","infant daycare robinson township pa","toddler daycare robinson township pa"],"town":"Robinson Township, PA"},{"id":"ross-township","g":"loc","name":"Ross Township","url":"https://tendercarelc.org/locations/ross-township/","kw":["daycare ross township pa","child care ross township pa","preschool ross township pa","infant daycare ross township pa","toddler daycare ross township pa"],"town":"Ross Township, PA"},{"id":"shadyside","g":"loc","name":"Shadyside","url":"https://tendercarelc.org/locations/shadyside/","kw":["daycare shadyside pittsburgh","child care shadyside pittsburgh","preschool shadyside pittsburgh","infant daycare shadyside pittsburgh","toddler daycare shadyside pittsburgh"],"town":"Shadyside, Pittsburgh"},{"id":"wexford","g":"loc","name":"Wexford","url":"https://tendercarelc.org/locations/wexford/","kw":["daycare wexford pa","child care wexford pa","preschool wexford pa","infant daycare wexford pa","toddler daycare wexford pa"],"town":"Wexford, PA"},{"id":"whitehall","g":"loc","name":"Whitehall","url":"https://tendercarelc.org/locations/whitehall/","kw":["daycare whitehall pittsburgh","child care whitehall pittsburgh","preschool whitehall pittsburgh","infant daycare whitehall pittsburgh","toddler daycare whitehall pittsburgh"],"town":"Whitehall, Pittsburgh"},{"id":"about-us","g":"more","name":"About Us","url":"https://tendercarelc.org/about/","kw":["tender care learning centers","tender care early learning center"],"town":""},{"id":"mission-and-vision","g":"more","name":"Mission & Vision","url":"https://tendercarelc.org/mission-vision/","kw":["tender care mission and vision","tender care early education philosophy"],"town":""},{"id":"education","g":"more","name":"Education","url":"https://tendercarelc.org/education/","kw":["early childhood education curriculum pittsburgh","play based learning pittsburgh","steam preschool curriculum","creative curriculum childcare"],"town":""},{"id":"our-team","g":"more","name":"Our Team","url":"https://tendercarelc.org/staff/","kw":["tender care learning centers teachers","tender care center directors"],"town":""},{"id":"parent-handbook","g":"more","name":"Parent Handbook","url":"https://tendercarelc.org/parent-handbook/","kw":["tender care parent handbook","tender care daycare policies"],"town":""},{"id":"forms","g":"more","name":"Forms","url":"https://tendercarelc.org/forms/","kw":["tender care enrollment forms","tender care childcare forms"],"town":""},{"id":"photo-gallery","g":"more","name":"Photo Gallery","url":"https://tendercarelc.org/photo-gallery/","kw":["tender care learning centers photos","tender care classroom photos"],"town":""},{"id":"video-gallery","g":"more","name":"Video Gallery","url":"https://tendercarelc.org/video-gallery/","kw":["tender care learning centers videos","tender care school videos"],"town":""},{"id":"careers","g":"more","name":"Careers","url":"https://tendercarelc.org/careers/","kw":["childcare jobs pittsburgh","early childhood education jobs pittsburgh","daycare teacher jobs pittsburgh","tender care careers"],"town":""},{"id":"schedule-a-tour-enroll","g":"more","name":"Schedule a Tour / Enroll","url":"https://tendercarelc.org/enroll/","kw":["tender care enrollment","tender care schedule a tour","tender care daycare enrollment"],"town":""}]}</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const PAGES = D.pages, byId = {};
+PAGES.forEach(p => { byId[p.id] = p; });
+const KEY = 'tendercare-keywords-v1';
+const S = {p: {}, m: {name: '', note: ''}};
+PAGES.forEach(p => { S.p[p.id] = {s: '', x: [], n: ''}; });
+const hasClaude = !!(window.claude && typeof window.claude.use === 'function');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const str = v => typeof v === 'string' ? v.slice(0, 4000) : '';
+const $ = id => document.getElementById(id);
+const touched = new Set(), dirty = new Set(), tmr = {};
+let mode = 'start', DB = null, loaded = false, busy = false, failed = false, lost = false, slow = false, inflight = null, loadT = null, undo = null, toastT = null;
+
+function rowHTML(p) {
+  const short = p.url.replace(/^https:\/\/tendercarelc\.org/, '').replace(/^\/$/, 'tendercarelc.org') || p.url;
+  return '<article class="row" id="r-' + p.id + '" data-id="' + p.id + '">' +
+    '<div class="pg"><h3>' + esc(p.name) + '</h3><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(short) + '</a>' +
+    (p.town ? '<span class="town">Main town: <b>' + esc(p.town) + '</b></span>' : '') + '</div>' +
+    '<div class="kws">' + p.kw.map((k, i) => '<button type="button" class="kw' + (i ? '' : ' main') + '" data-k="' + i + '" aria-pressed="false">' +
+      (i ? '' : '<span class="tag">Main</span>') + '<span class="t">' + esc(k) + '</span></button>').join('') + '</div>' +
+    '<div class="act"><button type="button" class="b-ok" aria-pressed="false">✓ OK</button><button type="button" class="b-chg" aria-pressed="false">Change</button></div>' +
+    '<div class="note" hidden><label for="n-' + p.id + '">What should we change on this page?</label>' +
+    '<textarea id="n-' + p.id + '" rows="2" maxlength="2000" placeholder="For example: this center is in Gibsonia, not Allison Park."></textarea></div></article>';
+}
+document.querySelectorAll('.rows').forEach(box => { box.innerHTML = PAGES.filter(p => p.g === box.dataset.g).map(rowHTML).join(''); });
+
+function paintRow(id) {
+  const p = byId[id], st = S.p[id], el = $('r-' + id);
+  el.classList.toggle('is-ok', st.s === 'ok');
+  el.classList.toggle('is-chg', st.s === 'change');
+  el.querySelector('.b-ok').setAttribute('aria-pressed', st.s === 'ok');
+  el.querySelector('.b-chg').setAttribute('aria-pressed', st.s === 'change');
+  el.querySelectorAll('.kw').forEach(b => {
+    const off = st.x.includes(p.kw[+b.dataset.k]);
+    b.classList.toggle('off', off);
+    b.setAttribute('aria-pressed', off);
+    b.title = off ? 'Removed. Tap to put it back.' : 'Tap to remove this keyword.';
+  });
+  const nt = el.querySelector('.note'), ta = nt.querySelector('textarea');
+  nt.hidden = !(st.s === 'change' || st.n);
+  if (document.activeElement !== ta && ta.value !== st.n) ta.value = st.n;
+}
+function paintMeta() {
+  if (document.activeElement !== $('who')) $('who').value = S.m.name;
+  if (document.activeElement !== $('gnote')) $('gnote').value = S.m.note;
+}
+function paintAll() { PAGES.forEach(p => paintRow(p.id)); paintMeta(); update(); }
+
+function counts() {
+  let ok = 0, chg = 0, rm = 0;
+  PAGES.forEach(p => { const st = S.p[p.id]; if (st.s === 'ok') ok++; if (st.s === 'change') chg++; rm += st.x.length; });
+  return {ok, chg, rm, done: ok + chg, left: PAGES.length - ok - chg};
+}
+function update() {
+  const c = counts(), N = PAGES.length;
+  $('progTxt').textContent = c.done + ' of ' + N + ' pages checked';
+  $('bar').setAttribute('aria-valuenow', c.done);
+  $('bar').firstElementChild.style.width = (c.done / N * 100) + '%';
+  const bits = [];
+  if (c.ok) bits.push(c.ok + ' OK');
+  if (c.chg) bits.push(c.chg + ' to change');
+  if (c.rm) bits.push(c.rm + ' keyword' + (c.rm > 1 ? 's' : '') + ' removed');
+  $('progSub').textContent = bits.length ? bits.join(' · ') : 'Nothing checked yet';
+  const all = $('all');
+  all.disabled = c.left === 0;
+  all.textContent = c.left === 0 ? '✓ All pages checked' : c.done === 0 ? 'Approve all ' + N + ' pages' : 'Approve the other ' + c.left + ' pages';
+  document.querySelectorAll('.gall').forEach(b => {
+    const ids = PAGES.filter(p => p.g === b.dataset.g), left = ids.filter(p => !S.p[p.id].s).length;
+    b.disabled = left === 0;
+    b.textContent = left === 0 ? '✓ All checked' : left === ids.length ? 'Approve these ' + left : 'Approve the other ' + left;
+  });
+  let sum = c.done === 0 ? 'Nothing checked yet.' : c.left === 0 ? 'All ' + N + ' pages checked. Thank you!' : c.done + ' of ' + N + ' pages checked. ' + c.left + ' to go.';
+  if (c.done && bits.length) sum += ' (' + bits.join(', ') + ')';
+  $('sum').textContent = sum;
+  setStatus();
+}
+function setStatus() {
+  const el = $('sync'), shared = mode === 'shared';
+  let t = '', cls = 'sync';
+  if (mode === 'local') t = 'Your answers are kept in this browser. When you finish, tap “Copy my answers” and paste them in a message to WebRahul.';
+  else if (mode === 'start' || mode === 'wait') t = 'Connecting so your answers can save…';
+  else if (mode === 'nodata') { t = 'Sign in to Claude to save your answers for WebRahul, or tap “Copy my answers” and send them to us.'; cls += ' warn'; }
+  else if (mode === 'readonly') { t = 'You can look, but this link can’t save your answers. Ask WebRahul for edit access, or tap “Copy my answers” and send them to us.'; cls += ' warn'; }
+  else if (lost) { t = 'Lost the connection to saved answers. Reload the page to save again. Nothing you did is lost on this device.'; cls += ' warn'; }
+  else if (!loaded) { t = slow ? 'Can’t reach your saved answers yet. Your choices are kept and will save when the connection is back.' : 'Loading saved answers…'; if (slow) cls += ' warn'; }
+  else if (failed) { t = 'Couldn’t save just now. Check your internet. We will try again on your next change.'; cls += ' warn'; }
+  else if (busy || dirty.size || Object.keys(tmr).length) t = 'Saving…';
+  else { t = '✓ All saved. WebRahul can see your answers, so there is nothing to send.'; cls += ' ok'; }
+  el.className = cls; el.textContent = t;
+  const needSend = !shared || !loaded || lost;
+  $('send').hidden = !needSend || mode === 'start' || mode === 'wait';
+  $('astext').hidden = $('send').hidden;
+  $('dl').hidden = hasClaude;
+  $('step3').innerHTML = shared && !lost ? '<b>Done.</b> Your answers save by themselves. Nothing to send.' : '<b>Send.</b> When you finish, tap “Copy my answers” at the bottom and paste them in a message to us.';
+}
+
+function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function loadLocal() {
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { o = null; }
+  if (!o || typeof o !== 'object') return;
+  if (o.p) PAGES.forEach(p => { const v = o.p[p.id]; if (!v || touched.has(p.id)) return; applyPage(p.id, {status: v.s, removed: v.x, note: v.n}); });
+  if (o.m && !touched.has('meta')) { S.m.name = str(o.m.name); S.m.note = str(o.m.note); }
+  paintAll();
+}
+function applyPage(id, v) {
+  const st = S.p[id];
+  st.s = v.status === 'ok' || v.status === 'change' ? v.status : '';
+  st.x = Array.isArray(v.removed) ? v.removed.filter(k => byId[id].kw.includes(k)) : [];
+  st.n = str(v.note);
+}
+
+function changed(id, typing) {
+  touched.add(id); saveLocal();
+  if (typing) { clearTimeout(tmr[id]); tmr[id] = setTimeout(() => { delete tmr[id]; queue(id); }, 700); setStatus(); }
+  else queue(id);
+}
+function queue(id) { dirty.add(id); pump(); }
+function ref(id) { return DB.collection('reviews').doc(id === 'meta' ? 'meta' : 'p-' + id); }
+function body(id) {
+  if (id === 'meta') return {name: S.m.name, note: S.m.note, t: Date.now()};
+  const st = S.p[id];
+  return {page: byId[id].name, status: st.s, removed: st.x.slice(), note: st.n, t: Date.now()};
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function pump() {
+  if (busy || mode !== 'shared' || !loaded) { setStatus(); return; }
+  busy = true; setStatus();
+  while (dirty.size) {
+    const id = dirty.values().next().value;
+    dirty.delete(id); inflight = id;
+    try { await ref(id).set(body(id)); failed = false; }
+    catch (err) {
+      const code = err && err.code;
+      if (code === 'invalid_argument') { mode = 'readonly'; dirty.clear(); inflight = null; break; }
+      if (code === 'unavailable') {
+        await sleep(700 + Math.random() * 900);
+        try { await ref(id).set(body(id)); failed = false; } catch (e2) { failed = true; dirty.add(id); inflight = null; break; }
+      } else { failed = true; dirty.add(id); inflight = null; break; }
+    }
+    inflight = null; setStatus();
+  }
+  busy = false; setStatus();
+}
+function onSnap(snap) {
+  snap.docs.forEach(d => {
+    const raw = d.id, id = raw === 'meta' ? 'meta' : raw.slice(2);
+    if (raw !== 'meta' && (raw.indexOf('p-') !== 0 || !byId[id])) return;
+    if (dirty.has(id) || inflight === id || tmr[id]) return;
+    if (!loaded && touched.has(id)) return;
+    const v = d.data() || {};
+    if (id === 'meta') { S.m.name = str(v.name); S.m.note = str(v.note); paintMeta(); }
+    else { applyPage(id, v); paintRow(id); }
+  });
+  if (!snap.metadata.fromCache && !loaded) { loaded = true; slow = false; clearTimeout(loadT); pump(); }
+  update();
+}
+async function connect() {
+  if (!hasClaude) { mode = 'local'; loadLocal(); update(); return; }
+  mode = 'wait'; setStatus();
+  let db = null, user = null;
+  try {
+    [db, user] = await Promise.all([
+      Promise.resolve(window.claude.use('db')).catch(() => null),
+      Promise.resolve(window.claude.use('user')).catch(() => null)
+    ]);
+  } catch (e) { db = null; }
+  if (!db) { mode = 'nodata'; loadLocal(); update(); return; }
+  DB = db;
+  let w = null;
+  try { if (user && typeof user.can === 'function') w = await user.can('data.write'); } catch (e) { w = null; }
+  mode = w === false ? 'readonly' : 'shared';
+  loadT = setTimeout(() => { if (!loaded) { slow = true; setStatus(); } }, 10000);
+  try {
+    DB.collection('reviews').onSnapshot(onSnap, () => { clearTimeout(loadT); lost = true; loaded = true; update(); pump(); });
+  } catch (e) { lost = true; loaded = true; }
+  update();
+}
+
+function approveMany(ids) {
+  const prev = {}; let n = 0;
+  ids.forEach(id => { if (!S.p[id].s) { prev[id] = ''; S.p[id].s = 'ok'; changed(id); paintRow(id); n++; } });
+  if (n) { undo = prev; toast('Approved ' + n + ' page' + (n > 1 ? 's' : '') + '.', true); }
+  update();
+}
+function toast(msg, withUndo) {
+  $('toastTxt').textContent = msg; $('undo').hidden = !withUndo; $('toast').hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(() => { $('toast').hidden = true; undo = null; }, 8000);
+}
+$('undo').addEventListener('click', () => {
+  if (!undo) return;
+  Object.keys(undo).forEach(id => { S.p[id].s = undo[id]; changed(id); paintRow(id); });
+  undo = null; $('toast').hidden = true; update();
+});
+$('all').addEventListener('click', () => approveMany(PAGES.map(p => p.id)));
+
+$('main').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.classList.contains('gall')) { approveMany(PAGES.filter(p => p.g === b.dataset.g).map(p => p.id)); return; }
+  const row = b.closest('.row'); if (!row) return;
+  const id = row.dataset.id, st = S.p[id];
+  if (b.classList.contains('b-ok')) st.s = st.s === 'ok' ? '' : 'ok';
+  else if (b.classList.contains('b-chg')) st.s = st.s === 'change' ? '' : 'change';
+  else if (b.classList.contains('kw')) { const k = byId[id].kw[+b.dataset.k]; st.x = st.x.includes(k) ? st.x.filter(v => v !== k) : st.x.concat(k); }
+  else return;
+  changed(id); paintRow(id); update();
+  if (b.classList.contains('b-chg') && st.s === 'change') row.querySelector('textarea').focus();
+});
+$('main').addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'gnote') { S.m.note = t.value; changed('meta', true); return; }
+  const row = t.closest('.row');
+  if (row && t.tagName === 'TEXTAREA') { S.p[row.dataset.id].n = t.value; changed(row.dataset.id, true); }
+});
+$('who').addEventListener('input', e => { S.m.name = e.target.value; changed('meta', true); });
+
+function answersText() {
+  const c = counts(), L = [];
+  L.push('Tender Care keyword review (tendercarelc.org)');
+  L.push('Reviewed by: ' + (S.m.name.trim() || '(no name)'));
+  L.push('OK: ' + c.ok + ' of ' + PAGES.length + ' pages');
+  const chg = PAGES.filter(p => S.p[p.id].s === 'change' || S.p[p.id].n.trim());
+  if (chg.length) { L.push('', 'To change:'); chg.forEach(p => L.push('- ' + p.name + ': ' + (S.p[p.id].n.trim() || '(no note)'))); }
+  const rm = PAGES.filter(p => S.p[p.id].x.length);
+  if (rm.length) { L.push('', 'Keywords to remove:'); rm.forEach(p => L.push('- ' + p.name + ': ' + S.p[p.id].x.join(', '))); }
+  const left = PAGES.filter(p => !S.p[p.id].s);
+  if (left.length) L.push('', 'Not checked yet (' + left.length + '): ' + left.map(p => p.name).join(', '));
+  if (S.m.note.trim()) L.push('', 'Other notes: ' + S.m.note.trim());
+  return L.join('\n');
+}
+$('copy').addEventListener('click', () => {
+  const txt = answersText(), box = $('astext');
+  box.querySelector('textarea').value = txt;
+  const fail = () => { box.open = true; box.querySelector('textarea').select(); toast('Select the text below and copy it.', false); };
+  try { navigator.clipboard.writeText(txt).then(() => toast('Copied. Paste it in your message to WebRahul.', false), fail); } catch (e) { fail(); }
+});
+$('astext').addEventListener('toggle', () => { if ($('astext').open) $('astext').querySelector('textarea').value = answersText(); });
+$('dl').addEventListener('click', () => {
+  const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+  const G = {main: 'Home and programs', loc: 'Locations', more: 'About, families and jobs'};
+  const rows = [['Group', 'Page', 'URL', 'Keyword', 'Main keyword', 'Decision', 'Note']];
+  PAGES.forEach(p => {
+    const st = S.p[p.id], dec = st.s === 'ok' ? 'OK' : st.s === 'change' ? 'Change' : 'Not checked';
+    p.kw.forEach((k, i) => rows.push([G[p.g], p.name, p.url, k, i ? '' : 'Yes', st.x.includes(k) ? 'Remove' : dec, i ? '' : st.n]));
+  });
+  rows.push(['', 'Reviewed by', '', S.m.name, '', '', S.m.note]);
+  const blob = new Blob(['﻿' + rows.map(r => r.map(q).join(',')).join('\r\n')], {type: 'text/csv'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'TenderCare-keyword-answers.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+});
+
+paintAll();
+connect();
+}
+</script>
+</body>
+</html>
